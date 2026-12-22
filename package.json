@@ -1,0 +1,18 @@
+{
+  "name": "finance-calculation-library",
+  "version": "0.1.0",
+  "description": "Tested, zero-dependency finance calculations: EMI, amortisation, SIP, CAGR, NPV, IRR, XIRR, WACC, CAPM and Indian rupee formatting.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "files": ["src", "README.md"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["finance", "emi", "emi-calculator", "loan", "amortization", "sip", "cagr", "npv", "irr", "xirr", "wacc", "capm", "india", "inr", "lakh", "crore"],
+  "author": "Manohar Pawale",
+  "repository": { "type": "git", "url": "git+https://github.com/manohardpawale/finance-calculation-library.git" },
+  "bugs": { "url": "https://github.com/manohardpawale/finance-calculation-library/issues" },
+  "homepage": "https://github.com/manohardpawale/finance-calculation-library#readme"
+}
