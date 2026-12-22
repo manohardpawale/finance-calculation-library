@@ -1,22 +1,55 @@
 # finance-calculation-library
 
-A library of standard finance calculations: time value of money, capital budgeting, loans, ratios, and risk and return.
+Standard finance calculations for JavaScript and TypeScript: loans, SIP, time value of money, capital budgeting, risk and return, and Indian rupee formatting. No dependencies.
 
-> **Status: early development.** No code has been released yet. The scope below is a plan and may change.
+> **Status: early release (0.1.0).** Function names may still change before 1.0.
 
-## Planned scope
+## Installation
 
-| Module | Calculations | Status |
-| --- | --- | --- |
-| Time value of money | Present value, future value, annuities, effective annual rate | Planned |
-| Capital budgeting | NPV, IRR, payback period, profitability index | Planned |
-| Loans | EMI, amortisation schedule | Planned |
-| Ratio analysis | Liquidity, profitability, leverage and turnover ratios | Planned |
-| Risk and return | CAPM, portfolio return, WACC | Planned |
+The package is not on npm yet. Until then, install it from GitHub:
+
+```bash
+npm install github:manohardpawale/finance-calculation-library
+```
+
+It needs Node.js 18 or later and uses ES modules (`import`).
+
+## Usage
+
+```js
+import { emi, sipFutureValue, irr, npv, formatINR, formatLakhCrore } from 'finance-calculation-library';
+
+formatINR(emi(2500000, 0.085, 240));            // "₹21,695.58"
+formatLakhCrore(sipFutureValue(5000, 0.12, 120)); // "₹11.62 lakh"
+
+const project = [-50000, 12000, 15000, 18000, 21000];
+npv(0.10, project);  // 1172.73
+irr(project);        // 0.1098, i.e. 10.98%
+```
+
+Rates are decimals: write 12% as `0.12`. Results are not rounded; round them when you display them. Invalid input throws a `TypeError` or `RangeError`.
+
+## Functions
+
+| Area | Functions |
+| --- | --- |
+| Time value of money | `futureValue`, `presentValue`, `annuityFutureValue`, `annuityPresentValue`, `effectiveAnnualRate`, `cagr`, `sipFutureValue` |
+| Loans | `emi`, `amortizationSchedule` |
+| Capital budgeting | `npv`, `irr`, `xirr`, `paybackPeriod`, `profitabilityIndex` |
+| Risk and return | `capm`, `wacc` |
+| Rupee formatting | `formatINR`, `formatLakhCrore` |
+
+Three conventions to know:
+
+- `npv` treats the first cash flow as time 0 and does not discount it. Excel's `NPV` discounts the first value.
+- `emi` and `sipFutureValue` take an annual rate and divide it by 12. SIP instalments are assumed to be paid at the start of each month.
+- Cash flows that change sign more than once can have several IRRs. `irr` returns only one of them.
+
+Ratio analysis and portfolio return are planned.
 
 ## Formulas
 
-These are the definitions the library will follow.
+These are the main definitions the library follows.
 
 **Future value**
 
@@ -51,9 +84,11 @@ $$WACC = \frac{E}{V} R_e + \frac{D}{V} R_d (1 - T)$$
 | $R_e$, $R_d$ | Cost of equity, pre-tax cost of debt |
 | $T$ | Corporate tax rate |
 
-## Installation and usage
+## Tests
 
-Instructions and examples will be added with the first working module.
+```bash
+npm test
+```
 
 ## Contributing
 
